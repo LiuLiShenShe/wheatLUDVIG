@@ -9,6 +9,12 @@ Scope: can LUDVIG uplifting consume the **frozen** plot_461 baseline assets (Gau
 - `UNKNOWN` — not determinable from source.
 
 Upstream pin: `naver/ludvig` commit `4461fc515439bb498a75d71738a1e73cf7a452ed` (`/data/fj/wheat3dgs结合LUDVIG/integration/ludvig/upstream`).
+NOT modified by Task 1. NOTE: for the `ludvig` conda env build (Task-2 prep, not a Task-2 algorithm) two
+vendored CUDA sources needed include fixes for the newer nvcc (CUDA 12.6 toolchain):
+  - `gaussiansplatting/submodules/simple-knn/simple_knn.cu` → added `#include <cfloat>` (fixes `FLT_MAX` undefined).
+  - `gaussiansplatting/submodules/diff-gaussian-rasterization/cuda_rasterizer/rasterizer_impl.h` → added `#include <cstdint>` (fixes `uint32_t`/`std::uintptr_t` undefined).
+These are build repairs inside the vendored mirror only (NOT Wheat core, NOT any frozen baseline asset).
+Recorded here for reproducibility; the files themselves are excluded from this git repo by .gitignore.
 
 | Interface | Wheat plot_461 | LUDVIG expected | Status | Action |
 |---|---|---|---|---|

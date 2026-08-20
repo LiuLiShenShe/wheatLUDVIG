@@ -13,4 +13,20 @@ Re-verified identical environment for the copied working copy:
   CUDA: 12.4 (driver 590.48.01, toolkit nvcc 12.6)
   GPU: NVIDIA RTX A6000 x2, 49140 MiB each
   Python: 3.9.25
-LUDVIG target env (Task 1, created alongside): conda `ludvig` (python 3.11, torch 2.5.1, pytorch-cuda 12.4) — see git_state / interface_contract.
+LUDVIG env (python 3.11) — Task 1 prep build, VERIFIED:
+- Created 2026-08-20: `conda create -n ludvig -y python=3.11 pip`
+  → `pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu124`
+  → `pip install plyfile open_clip_torch jaxtyping omegaconf PyYAML scikit-learn scikit-image
+      scipy tqdm opencv-python-headless matplotlib --index-url https://pypi.org/simple/`
+- CUDA submodules built in integration/ludvig/upstream/gaussiansplatting/submodules/:
+  `pip install --no-build-isolation simple-knn diff-gaussian-rasterization` (wheels cached under /tmp/pip).
+  Build fixes for newer nvcc (CUDA 12.6): added `#include <cfloat>` to simple_knn.cu; `#include <cstdint>` to
+  rasterizer_impl.h. Patches the vendored mirror only (NOT Wheat, NOT frozen assets).
+- Verified: torch 2.5.1+cu124 cuda True (RTX A6000);
+  `from gaussiansplatting.scene.gaussian_model import GaussianModel` OK; loads frozen PLY N=2,207,672
+  with xyz[0] byte-identical to Wheat's load (cross-stack order preservation confirmed).
+- NOTE: open_clip_torch 3.3.0 transitively pulled torch 2.13.0; re-pinned torch/torchvision back to 2.5.1/cu124.
+- LUDVIG official env (environment.yml) targets pytorch=2.4.0 + pytorch-cuda=11.8 + python 3.11;
+  machine is CUDA 12.4 / RTX A6000 — adapted to torch 2.5.1+cu124 (matches wheat3dgs_ludvig).
+- The full-solver `conda env create` (torch+cuda+open-clip+xformers+sam2 set) deadlocked in the SAT solver
+  (62 min, 0 progress); the pip route was used instead. (Task-1 prep, no Task-2 algorithm.)

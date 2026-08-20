@@ -206,12 +206,42 @@ Rerun via `python3 scripts/verify_task1.py` (rollup: 8 PASS, 0 FAIL) or `python3
 
 - Wheat training env: `wheat3dgs` (python 3.9 / torch 2.5.1+cu124) — **cloned** to `wheat3dgs_ludvig`
   (for read-only validation; no baseline assets touched). Original `wheat3dgs` env left untouched.
-- **LUDVIG env `ludvig`** (python 3.11 / torch 2.5.1 / pytorch-cuda 12.4): **creation in progress** (launched
-  2026-08-20 ~13:34; long solver + package install for torch/cu124/open-clip-torch/xformers/sam). See
-  `experiments/task1_baseline_freeze/environment.txt`. Created from a cu124-adapted copy of
-  `integration/ludvig/upstream/environment.yml` (official needs python 3.11/torch 2.4/cu11.8; machine has
-  RTX A6000 + CUDA 12.4 toolkit). After creation: `conda run -n ludvig python -c "import gaussiansplatting.scene.gaussian_model"`
-  + submodule pip builds (`diff-gaussian-rasterization`, `simple-knn`). Recorded honestly in `git_state.txt`.
+## L — Environment state (final — COMPLETE)
+
+| Env | Python | Torch | Purpose | Status |
+|---|---|---|---|---|
+| `wheat3dgs` | 3.9.25 | 2.5.1+cu124 | Wheat-3DGS training (original) | untouched |
+| `wheat3dgs_ludvig` | 3.9.25 | 2.5.1+cu124 | Task-1 read-only validation (clone of wheat3dgs) | used for smoke test |
+| `ludvig` | 3.11.15 | 2.5.1+cu124 | Task-2 LUDVIG uplifting (prep build) | **created + verified** |
+
+**LUDVIG env `ludvig` (verified):** created 2026-08-20 via pip route:
+`conda create -n ludvig python=3.11 pip` → `pip install torch==2.5.1 torchvision==0.20.1` (cu124 wheels) +
+`plyfile open_clip_torch jaxtyping omegaconf PyYAML scikit-learn scikit-image scipy tqdm
+opencv-python-headless matplotlib` → built `diff_gaussian_rasterization` + `simple_knn` submodules.
+
+**Two environment decisions recorded honestly (NOT baseline changes):**
+1. The original `environment.yml` full-solver `conda env create` (torch/cu124/open-clip-torch/xformers/sam2 set)
+   **deadlocked** in the SAT solver (62 min, 0 progress). Switched to the pip route above — faster + deterministic.
+2. Vendored CUDA sources needed include fixes for newer nvcc (CUDA 12.6): `simple_knn.cu` needed `#include <cfloat>`
+   (for `FLT_MAX`), `rasterizer_impl.h` needed `#include <cstdint>` (for uint32_t/uintptr_t). Patched in
+   `integration/ludvig/upstream/` (the vendored mirror, NOT Wheat core, NOT frozen baseline assets).
+
+**Cross-stack validation (Task 1 proof):** after env setup, both stacks loaded the SAME frozen Gaussian with
+identical output:
+- Wheat (`wheat3dgs_ludvig` env): N=2,207,672, xyz[0]=[0.01677, 0.29004, −2.88031]
+- LUDVIG (`ludvig` env): N=2,207,672, xyz[0]=[0.01677, 0.29004, −2.88031]
+→ order-preservation + identical PLY parse across Wheat and LUDVIG **verified at runtime** (C16 evidence).
+
+Latest stable verification command:
+```
+conda run -n ludvig python - <<'PY'
+import sys; sys.path.insert(0, '.')
+from gaussiansplatting.scene.gaussian_model import GaussianModel
+g = GaussianModel(sh_degree=3); g.load_ply('<frozen>.ply')
+print(len(g.get_xyz), g.get_xyz[:1].tolist())
+PY
+```
+Runs inside `integration/ludvig/upstream/`.
 
 ---
 
