@@ -1,0 +1,68 @@
+# ----- Git LFS / large-binary policy (Task 1) -----
+# Frozen baseline heavy assets are NOT committed as raw bytes (>100MB each).
+# They survive as a contract: experiments/task1_baseline_freeze/{baseline,gaussian}_manifest.json
+# record path + byte size + sha256 of every frozen asset.
+# If binaries must be versioned later: requires GitHub LFS / external-object-git —
+# DO NOT `git add` these paths.
+
+# Frozen Gaussian checkpoints + renders + point clouds
+/output/
+/output/**/point_cloud/
+/output/**/iteration_*/point_cloud.ply
+/output/**/chkpnt*.pth
+
+# Dataset heavy image/mask/bbox data
+/dataset/
+/dataset/**/images/
+/dataset/**/masks/
+/dataset/**/bboxes/
+/dataset/**/sparse/
+/dataset/**/cam_centroid.npy
+
+# Phenotyping outputs (regenerable; not part of Task-1 artifact set)
+/baseline_results/phenotyping/
+/baseline_results/logs/
+/baseline_results/qualitative/
+/baseline_results/monitor_plot41_status.txt
+
+# Wheat-3DGS build artifacts (compiled .so + pycache) — keep source, drop bins
+Wheat-3DGS/__pycache__/
+Wheat-3DGS/**/__pycache__/
+Wheat-3DGS/**/__pycache__/**
+Wheat-3DGS/**/*.so
+Wheat-3DGS/**/build/
+Wheat-3DGS/**/dist/
+Wheat-3DGS/**/logs/
+Wheat-3DGS/**/*.log
+Wheat-3DGS/wheat3dgsviewer/**/__pycache__/
+Wheat-3DGS/notebooks/**/__pycache__/
+Wheat-3DGS/**/output/
+Wheat-3DGS/**/saved_models/
+
+# Wheat-3DGS submodules keep their .gitmodules (source only; no compiled .so)
+Wheat-3DGS/submodules/**/_C*.so
+Wheat-3DGS/submodules/**/build/
+Wheat-3DGS/submodules/**/lib.linux-*/
+# GLM vendored docs (HTML/PNG/PDF, ~36MB) are not source
+Wheat-3DGS/submodules/**/third_party/glm/doc/
+Wheat-3DGS/submodules/**/third_party/glm/doc/**
+
+# LUDVIG upstream vendored mirror (large; record commit in interface_contract.md)
+/integration/ludvig/upstream/
+
+# Local env / pycache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+env/
+
+# OS / editor cruft
+.DS_Store
+.AppleDouble
+._*
+Thumbs.db
+*.swp
+.idea/
+.vscode/

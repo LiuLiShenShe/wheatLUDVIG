@@ -1,0 +1,51 @@
+{
+  "freeze_contract": "Subsequent experiments (Task 2+) MUST use a Gaussian with this exact sha256. Any change in sha256 means the experiment no longer belongs to this baseline.",
+
+  "plot_id": "plot_461",
+  "gaussian_ply": "/data/fj/wheat3dgs结合LUDVIG/output/vanilla_baseline/plot_461/point_cloud/iteration_15000/point_cloud.ply",
+  "iteration": 15000,
+  "num_gaussians": 2207672,
+  "ply_size_bytes": 556334904,
+  "sha256": "34512dac8c6560e3b0825ecd8cd27bb1b8ff9c4db7d40cc18fc7884b90ec5da9",
+
+  "checkpoint": "/data/fj/wheat3dgs结合LUDVIG/output/vanilla_baseline/plot_461/chkpnt15000.pth",
+  "checkpoint_size_bytes": 1598363266,
+
+  "representation": {
+    "xyz": {
+      "shape": "[N,3]", "dtype": "float32", "device": "cuda",
+      "ply_fields": "x/y/z", "coordinate": "world (COLMAP SfM)"
+    },
+    "opacity": {
+      "stored_as": "logit (pre-sigmoid)",
+      "runtime_activation": "sigmoid()",
+      "ply_field": "opacity"
+    },
+    "scaling": {
+      "stored_as": "log-scale",
+      "runtime_activation": "exp()",
+      "ply_fields": "scale_0/1/2"
+    },
+    "rotation": {
+      "stored_as": "raw 4D quaternion (xyzw)",
+      "runtime_activation": "normalize()",
+      "ply_fields": "rot_0/1/2/3"
+    },
+    "sh": {
+      "max_sh_degree": 3,
+      "active_sh_degree_at_load": "set to max_sh_degree by LUDVIG load_ply",
+      "feature_split": "f_dc (3) + f_rest (45)",
+      "feature_tensor_shape": "[N, 3*(max_sh_degree+1)^2]"
+    },
+    "extra_property": "which_object (int, per-gaussian instance label; present in both frozen PLY and gaussians.ply)"
+  },
+
+  "order_preservation": {
+    "claim": "GaussianModel.load_ply() reads PLY rows in order without sort/filter/deletion; gaussian index i == PLY vertex i.",
+    "file": "scene/gaussian_model.py:239",
+    "evidence": "verified in audit"
+  },
+
+  "verified_against_recorded_checksum": true,
+  "recorded_checksum_file": "/data/fj/wheat3dgs结合LUDVIG/baseline_results/checksums_plot461_baseline.sha256"
+}

@@ -1,0 +1,16 @@
+=== Environment Snapshot ===
+Date: 2026-08-18T18:43:27+08:00
+Python: Python 3.9.25
+PyTorch: 2.5.1+cu124
+CUDA: 12.4
+GPU: NVIDIA RTX A6000
+Driver: 590.48.01
+Git Commit: 7ce39f98018d178add6519b675091467a62ada9c
+
+### Task 1 re-verification (2026-08-20)
+Re-verified identical environment for the copied working copy:
+  torch: 2.5.1+cu124 (conda wheat3dgs / wheat3dgs_ludvig)
+  CUDA: 12.4 (driver 590.48.01, toolkit nvcc 12.6)
+  GPU: NVIDIA RTX A6000 x2, 49140 MiB each
+  Python: 3.9.25
+LUDVIG target env (Task 1, created alongside): conda `ludvig` (python 3.11, torch 2.5.1, pytorch-cuda 12.4) — see git_state / interface_contract.

@@ -1,0 +1,26 @@
+metric,value,source
+plot_id,plot_461,baseline_summary.csv
+status,PASS,baseline_summary.csv
+train_images,30,baseline_summary.csv
+test_images,6,baseline_summary.csv
+gaussian_count,2207672,baseline_summary.csv
+vanilla_ply_size_mb,556.33,baseline_summary.csv
+psnr,18.74311637878418,results.json / baseline_summary.csv
+ssim,0.5657865405082703,results.json / baseline_summary.csv
+lpips,0.38919785618782043,results.json / baseline_summary.csv
+num_wheat_heads,406,baseline_summary.csv (includes _a/_b/_c variant PLYs)
+num_all_counts_files,258,baseline_summary.csv (primary heads)
+total_instance_ply_size_mb,237.81,baseline_summary.csv
+num_valid_phenotype_instances,406,baseline_summary.csv
+mean_length,0.1396,baseline_summary.csv (meters)
+mean_width,0.0181,baseline_summary.csv (meters)
+mean_volume,3.8e-05,baseline_summary.csv (m^3)
+training_time_s,4554,baseline_summary.csv (2026-08-18 ~20:04→21:20)
+segmentation_time_s,107388,baseline_summary.csv (2026-08-18 21:45→2026-08-19 03:27)
+phenotyping_time_s,447,baseline_summary.csv
+seg_precision,0.6946,baseline_summary.csv
+seg_recall,0.6591,baseline_summary.csv
+seg_iou,0.5057,baseline_summary.csv
+per_view_psnr_min_max,18.1438-19.7483,per_view.json
+per_view_ssim_min_max,0.5107-0.6643,per_view.json
+per_view_lpips_min_max,0.3700-0.4020,per_view.json

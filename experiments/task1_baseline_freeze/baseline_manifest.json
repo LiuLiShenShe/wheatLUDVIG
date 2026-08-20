@@ -1,0 +1,42 @@
+{
+  "plot_id": "plot_461",
+
+  "images": "/data/fj/wheat3dgs结合LUDVIG/dataset/plot_461/images",
+  "image_count": 36,
+  "image_pattern": "FPWW036_SR0461_{1|6|}_FIP2_cam_01..12.png",
+  "image_width": 4095,
+  "image_height": 2996,
+  "image_format": "RGB PNG",
+
+  "camera_source": "COLMAP sparse/0",
+  "transforms": null,
+  "colmap_sparse": "/data/fj/wheat3dgs结合LUDVIG/dataset/plot_461/sparse/0",
+  "colmap_camera_model": "PINHOLE",
+  "colmap_fx": 10129.366668731178,
+  "colmap_fy": 10129.366668731178,
+  "colmap_cx": 1956,
+  "colmap_cy": 1480,
+
+  "gaussian_checkpoint": "/data/fj/wheat3dgs结合LUDVIG/output/vanilla_baseline/plot_461/chkpnt15000.pth",
+  "gaussian_ply": "/data/fj/wheat3dgs结合LUDVIG/output/vanilla_baseline/plot_461/point_cloud/iteration_15000/point_cloud.ply",
+  "iteration": 15000,
+  "num_gaussians": 2207672,
+  "ply_size_bytes": 556334904,
+  "sha256": "34512dac8c6560e3b0825ecd8cd27bb1b8ff9c4db7d40cc18fc7884b90ec5da9",
+  "ply_n_properties": 63,
+  "extra_property": "which_object",
+
+  "yolo_bbox": "/data/fj/wheat3dgs结合LUDVIG/dataset/plot_461/bboxes",
+  "yolo_bbox_count": 36,
+  "sam_masks": "/data/fj/wheat3dgs结合LUDVIG/dataset/plot_461/masks",
+  "sam_mask_count": 3507,
+  "mask_width": 4095,
+  "mask_height": 2996,
+  "mask_mode": "L",
+  "mask_unique_values": [0, 255],
+
+  "segmentation_output": "/data/fj/wheat3dgs结合LUDVIG/output/vanilla_baseline/plot_461/wheat-head/run1",
+  "render_output": "/data/fj/wheat3dgs结合LUDVIG/output/vanilla_baseline/plot_461/test/ours_7000",
+  "phenotyping_output": "/data/fj/wheat3dgs结合LUDVIG/baseline_results/phenotyping/plot_461",
+  "metrics_source": "/data/fj/wheat3dgs结合LUDVIG/baseline_results"
+}

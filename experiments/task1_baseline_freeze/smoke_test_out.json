@@ -1,0 +1,59 @@
+{
+  "view": "FPWW036_SR0461_FIP2_cam_11",
+  "steps": [
+    {
+      "step": "load RGB",
+      "size": [
+        4095,
+        2996
+      ],
+      "mode": "RGB"
+    },
+    {
+      "step": "load camera",
+      "image_name": "FPWW036_SR0461_FIP2_cam_11",
+      "R_shape": [
+        3,
+        3
+      ],
+      "T_shape": [
+        3
+      ]
+    },
+    {
+      "step": "build Camera",
+      "wvt_shape": [
+        4,
+        4
+      ],
+      "center": [
+        0.1979794204235077,
+        0.20340189337730408,
+        -0.24442622065544128
+      ]
+    },
+    {
+      "step": "load YOLO+SAM",
+      "bbox_shape": [
+        61,
+        4
+      ],
+      "n_masks": 61
+    },
+    {
+      "step": "load frozen Gaussian",
+      "N": 2207672
+    },
+    {
+      "step": "render 1 test view",
+      "render_shape": [
+        3,
+        2996,
+        4095
+      ]
+    }
+  ],
+  "sha_before": "34512dac8c6560e3b0825ecd8cd27bb1b8ff9c4db7d40cc18fc7884b90ec5da9",
+  "sha_after": "34512dac8c6560e3b0825ecd8cd27bb1b8ff9c4db7d40cc18fc7884b90ec5da9",
+  "status": "PASS"
+}

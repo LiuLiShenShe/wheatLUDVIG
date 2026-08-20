@@ -1,0 +1,38 @@
+Git state — plot_461 frozen baseline working copy
+(Working dir: /data/fj/wheat3dgs结合LUDVIG)
+
+STATUS at Task 1 start (2026-08-20):
+  - Top-level directory IS NOT a git repository (no .git).
+  - Wheat-3DGS/ subdirectory IS NOT a git repository (no .git).
+  - No .git directory exists anywhere under /data/fj/wheat3dgs结合LUDVIG (confirmed).
+  - Wheat-3DGS/ contains .gitignore and .gitmodules files and submodules/ dir but is not itself a git checkout.
+
+ORIGINAL repo git info (from baseline_results/git_commit.txt):
+  - Recorded commit: 7ce39f98018d178add6519b675091467a62ada9c
+  - Source: /data/fj/新课题-结合wheat3dgs和高斯压缩 (the directory where the baseline was originally produced)
+
+ORIGINAL source path:
+  - /data/fj/新课题-结合wheat3dgs和高斯压缩 EXISTS on disk (confirmed 2026-08-20).
+  - It is the sibling original project containing dataset/, output/, baseline_results/, Wheat-3DGS/, and 3 image-zips.
+  - All baseline configs (cfg_args, commands.md, phenotype yaml) reference this ORIGINAL path.
+
+TASK 1 git actions (per user decision, Phase 4):
+  - git init was run on /data/fj/wheat3dgs结合LUDVIG (project root), 2026-08-20.
+  - Remote origin = https://github.com/LiuLiShenShe/wheatLUDVIG (confirmed EXISTS, empty, HTTP 200, git ls-remote OK).
+  - Branch main; commit 5f4746e5b56bba176579f2b29dc1ea5ac8c03c5f pushed (forced update after amend).
+  - 1499 tracked files; 0 files >100 MB; 0 .so/build/GLM-doc tracked.
+  - Working tree CLEAN (git status --short empty).
+  - Initial commit contains ONLY Task-1 artifacts + Wheat-3DGS source + manifest checksums;
+    frozen baseline heavy binaries excluded via .gitignore (see GIT POLICY below).
+
+LUDVIG upstream vendored:
+  - integration/ludvig/upstream/ is a git clone of github.com/naver/ludvig pinned to commit 4461fc515439bb498a75d71738a1e73cf7a452ed
+
+GIT POLICY — binary handling (do NOT silently commit >100MB assets):
+  - The 556 MB frozen PLY, 1.6 GB checkpoints, 2.0 GB all_counts.pth are NOT fit for a plain GitHub repo.
+  - Committed instead: experiments/task1_baseline_freeze/* (manifests, .md, .csv), scripts/*.py, integration/ludvig adapter skeleton, .gitignore, environment record.
+  - The frozen binary path + sha256 + byte size are recorded in gaussian_manifest.json / baseline_manifest.json as the authoritative "where the bytes live" reference. This record is the contract; bytes themselves are excluded from the git push.
+  - If user later wants the binaries versioned, GitHub LFS / rclone / external-object-git is required — to be confirmed before any such push.
+
+Wheat-3DGS submodule git state (informational only — not modified):
+  - submodules/diff-gaussian-rasterization, flashsplat-rasterization, simple-knn exist as submodule dirs; their .git dirs are under Wheat-3DGS/submodules/ per .gitmodules.
