@@ -1,0 +1,60 @@
+Traceback (most recent call last):
+  File "/data/fj/wheat3dgs结合LUDVIG/scripts/task2_eval_onecam.py", line 187, in <module>
+    main()
+  File "/data/fj/wheat3dgs结合LUDVIG/scripts/task2_eval_onecam.py", line 147, in main
+    fg_pred, inst_pred = render_fg_and_inst(labels, cam, gaussian, pipe, bg, args.scale)
+  File "/data/fj/wheat3dgs结合LUDVIG/scripts/task2_eval_onecam.py", line 70, in render_fg_and_inst
+    img = gaussian_renderer.render(cam, gaussian, pipe, bg,
+  File "/data/fj/wheat3dgs结合LUDVIG/Wheat-3DGS/gaussian_renderer/__init__.py", line 89, in render
+    rendered_image, radii, rendered_depth, rendered_alpha = rasterizer(
+  File "/home/test/biosoft/enter/envs/wheat3dgs_ludvig/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/test/biosoft/enter/envs/wheat3dgs_ludvig/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/test/biosoft/enter/envs/wheat3dgs_ludvig/lib/python3.9/site-packages/diff_gaussian_rasterization/__init__.py", line 213, in forward
+    return rasterize_gaussians(
+  File "/home/test/biosoft/enter/envs/wheat3dgs_ludvig/lib/python3.9/site-packages/diff_gaussian_rasterization/__init__.py", line 32, in rasterize_gaussians
+    return _RasterizeGaussians.apply(
+  File "/home/test/biosoft/enter/envs/wheat3dgs_ludvig/lib/python3.9/site-packages/torch/autograd/function.py", line 575, in apply
+    return super().apply(*args, **kwargs)  # type: ignore[misc]
+  File "/home/test/biosoft/enter/envs/wheat3dgs_ludvig/lib/python3.9/site-packages/diff_gaussian_rasterization/__init__.py", line 92, in forward
+    num_rendered, color, depth, alpha, radii, geomBuffer, binningBuffer, imgBuffer = _C.rasterize_gaussians(*args)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.83 GiB. GPU 0 has a total capacity of 47.40 GiB of which 269.88 MiB is free. Process 1317314 has 6.32 GiB memory in use. Process 2030369 has 14.97 GiB memory in use. Process 3087815 has 6.55 GiB memory in use. Process 435493 has 3.70 GiB memory in use. Process 435308 has 3.13 GiB memory in use. Process 435439 has 3.62 GiB memory in use. Process 435494 has 3.11 GiB memory in use. Including non-PyTorch memory, this process has 1.70 GiB memory in use. Process 435440 has 3.66 GiB memory in use. Of the allocated memory 1.29 GiB is allocated by PyTorch, and 62.36 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+ERROR conda.cli.main_run:execute(142): `conda run python scripts/task2_eval_onecam.py --labels_path experiments/task2_ludvig_controlled/plot_461/wheat_baseline/labels.npy --tag wheat --cam FPWW036_SR0461_FIP2_cam_12 --out experiments/task2_ludvig_controlled/plot_461/rows05/wheat_FPWW036_SR0461_FIP2_cam_12.csv --scale 0.5 --device 0` failed. (See above for error)
+
+Reading camera 1/36
+Reading camera 2/36
+Reading camera 3/36
+Reading camera 4/36
+Reading camera 5/36
+Reading camera 6/36
+Reading camera 7/36
+Reading camera 8/36
+Reading camera 9/36
+Reading camera 10/36
+Reading camera 11/36
+Reading camera 12/36
+Reading camera 13/36
+Reading camera 14/36
+Reading camera 15/36
+Reading camera 16/36
+Reading camera 17/36
+Reading camera 18/36
+Reading camera 19/36
+Reading camera 20/36
+Reading camera 21/36
+Reading camera 22/36
+Reading camera 23/36
+Reading camera 24/36
+Reading camera 25/36
+Reading camera 26/36
+Reading camera 27/36
+Reading camera 28/36
+Reading camera 29/36
+Reading camera 30/36
+Reading camera 31/36
+Reading camera 32/36
+Reading camera 33/36
+Reading camera 34/36
+Reading camera 35/36
+Reading camera 36/36

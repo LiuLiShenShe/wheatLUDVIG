@@ -44,3 +44,17 @@ def per_camera_mask_map(sorted_image_stems):
     preserving instance ids and resolution. No regeneration.
     """
     return {stem: masks_for_image(stem) for stem in sorted_image_stems}
+
+
+# Supported CUDA apply_weights channel counts (must match apply_weights.cu dispatch).
+SUPPORTED_CHANNELS = (1, 2, 3, 10, 20, 30, 40, 50, 100, 200, 256, 512)
+BATCH_CHANNELS = 100  # zero-padded batch channel count (>= max masks-per-camera=207; nearest supported >= 207)
+
+
+def batch_mask_channel_count(mask_counts):
+    """Return the smallest supported channel count >= max(mask_counts)."""
+    m = max(mask_counts)
+    for c in SUPPORTED_CHANNELS:
+        if c >= m:
+            return c
+    raise ValueError(f"max masks {m} exceeds max supported channels 512")

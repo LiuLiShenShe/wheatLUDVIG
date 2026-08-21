@@ -1,0 +1,44 @@
+Traceback (most recent call last):
+  File "/data/fj/wheat3dgs结合LUDVIG/scripts/task2_eval_onecam.py", line 187, in <module>
+    main()
+  File "/data/fj/wheat3dgs结合LUDVIG/scripts/task2_eval_onecam.py", line 178, in main
+    with open(args.out, "w", newline="") as f:
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/task2_ludvig_controlled/plot_461/rows05/ludvig_FPWW036_SR0461_1_FIP2_cam_12.csv'
+ERROR conda.cli.main_run:execute(142): `conda run python scripts/task2_eval_onecam.py --labels_path experiments/task2_ludvig_controlled/plot_461/ludvig/labels.npy --tag ludvig --cam FPWW036_SR0461_1_FIP2_cam_12 --out experiments/task2_ludvig_controlled/plot_461/rows05/ludvig_FPWW036_SR0461_1_FIP2_cam_12.csv --scale 0.5 --device 1` failed. (See above for error)
+
+Reading camera 1/36
+Reading camera 2/36
+Reading camera 3/36
+Reading camera 4/36
+Reading camera 5/36
+Reading camera 6/36
+Reading camera 7/36
+Reading camera 8/36
+Reading camera 9/36
+Reading camera 10/36
+Reading camera 11/36
+Reading camera 12/36
+Reading camera 13/36
+Reading camera 14/36
+Reading camera 15/36
+Reading camera 16/36
+Reading camera 17/36
+Reading camera 18/36
+Reading camera 19/36
+Reading camera 20/36
+Reading camera 21/36
+Reading camera 22/36
+Reading camera 23/36
+Reading camera 24/36
+Reading camera 25/36
+Reading camera 26/36
+Reading camera 27/36
+Reading camera 28/36
+Reading camera 29/36
+Reading camera 30/36
+Reading camera 31/36
+Reading camera 32/36
+Reading camera 33/36
+Reading camera 34/36
+Reading camera 35/36
+Reading camera 36/36

@@ -1,0 +1,28 @@
+{
+  "task": "Task 2 — Controlled LUDVIG Benchmark on Frozen Wheat Gaussian (plot_461)",
+  "scientific_question": "With identical frozen plot_461 Gaussian representation, camera, RGB, and YOLO-SAM masks, is LUDVIG's feature uplifting/semantic propagation more effective than Wheat's FlashSplat-style lifting backend?",
+  "user_decisions": {
+    "Q1": "Same masks as features (strictest control) — LUDVIG uplifts the SAME per-instance SAM masks as 1-D (C=1 per mask, per-instance per-mask uplifting) feature maps",
+    "Q2": "2D mask-projection as pseudo-GT — project labels to test cameras, compare to same frozen SAM masks"
+  },
+  "frozen_baseline": {
+    "ply": "output/vanilla_baseline/plot_461/point_cloud/iteration_15000/point_cloud.ply",
+    "sha256": "34512dac8c6560e3b0825ecd8cd27bb1b8ff9c4db7d40cc18fc7884b90ec5da9",
+    "N": 2207672,
+    "must_not_change": "no retrain/densify/prune/sort/PLY rewrite"
+  },
+  "inputs_identical": {
+    "rgb": "dataset/plot_461/images/ (4095x2996, 36 cameras = 3 variants x 12 cams)",
+    "colmap": "dataset/plot_461/sparse/0/ (PINHOLE fx=fy=10129.367, cx=1956, cy=1480)",
+    "masks": "dataset/plot_461/masks/ (3507 instance masks, L-mode {0,255})",
+    "ordering": "order-preserving load_ply — Gaussian i == PLY vertex i (both stacks)",
+    "no_resize": true,
+    "no_re_run_yolo_sam": true
+  },
+  "only_variable": "lifting backend (Wheat flashsplat alpha*T+argmax vs LUDVIG soft weighted-average uplifting)",
+  "envs": {
+    "wheat": "wheat3dgs_ludvig (py3.9/torch2.5.1+cu124, flashsplat_rasterization built)",
+    "ludvig": "ludvig (py3.11/torch2.5.1+cu124, submodules built)"
+  },
+  "excluded_ablations": ["DINOv2", "CLIP", "SAM-replacement", "YOLO-removal", "open-vocab", "SAGD", "compression", "phenotyping-opt"]
+}

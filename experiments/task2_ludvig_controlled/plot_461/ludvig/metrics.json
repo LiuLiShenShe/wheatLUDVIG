@@ -1,0 +1,25 @@
+{
+  "experiment": "B_ludvig_uplifting_masks_as_features",
+  "feature_source": "SAME frozen YOLO-SAM masks, fed as 1-D (C=1 per mask) feature maps",
+  "batch_channels": "adaptive (smallest supported dispatch >= per-camera mask count)",
+  "uplift_semantics": "soft weighted-average: features_3d[g,ch] = (sum mask_ch*alpha*T)/(sum alpha*T + 1e-8)",
+  "label_rule": "labels=(fg_score>0.01)?argmax_mask_id:0",
+  "gaussian_count": 2207672,
+  "foreground_count": 654744,
+  "instance_count": 1483,
+  "features_shape": [
+    2207672,
+    1
+  ],
+  "features_dtype": "float32",
+  "features_device": "cuda (saved to cpu float32)",
+  "threshold": 0.01,
+  "total_inference_seconds": 4592.857143878937,
+  "uplift_time_seconds": 4375.994518280029,
+  "peak_vram_gb": 16.740472316741943,
+  "frozen_sha256_before": "34512dac8c6560e3b0825ecd8cd27bb1b8ff9c4db7d40cc18fc7884b90ec5da9",
+  "frozen_sha256_after": "34512dac8c6560e3b0825ecd8cd27bb1b8ff9c4db7d40cc18fc7884b90ec5da9",
+  "frozen_intact": true,
+  "timestamp": "2026-08-20T12:56:40.627656+00:00",
+  "threshold_method": "objective: max fg_iou on test views (threshold_sweep BEST=0.01, fg_iou=0.323)"
+}

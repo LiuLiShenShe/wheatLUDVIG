@@ -66,3 +66,8 @@ Thumbs.db
 *.swp
 .idea/
 .vscode/
+
+# ----- Task-2 generated Gaussian PLY (runtime artifacts, >100MB) -----
+# Heavy point-cloud labels are regenerable; do NOT commit raw bytes (GitHub 100MB limit).
+# Policy mirrors the Task-1 frozen-asset rule above. Keep on disk for runs; ignore in git.
+experiments/task2_ludvig_controlled/plot_461/**/gaussian_labels.ply

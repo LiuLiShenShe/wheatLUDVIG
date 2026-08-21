@@ -1,0 +1,13 @@
+=== FPWW036_SR0461_1_FIP2_cam_11 ===
+[eval] ludvig FPWW036_SR0461_1_FIP2_cam_11: fg_iou=0.1223 inst_iou=0.0966 bnd_iou=1.0000 leak=0.8773 -> experiments/task2_ludvig_controlled/plot_461/rows05_ludvig/ludvig_FPWW036_SR0461_1_FIP2_cam_11.csv
+=== FPWW036_SR0461_1_FIP2_cam_12 ===
+[eval] ludvig FPWW036_SR0461_1_FIP2_cam_12: fg_iou=0.1494 inst_iou=0.1252 bnd_iou=1.0000 leak=0.8502 -> experiments/task2_ludvig_controlled/plot_461/rows05_ludvig/ludvig_FPWW036_SR0461_1_FIP2_cam_12.csv
+=== FPWW036_SR0461_6_FIP2_cam_11 ===
+[eval] ludvig FPWW036_SR0461_6_FIP2_cam_11: fg_iou=0.1206 inst_iou=0.1121 bnd_iou=1.0000 leak=0.8793 -> experiments/task2_ludvig_controlled/plot_461/rows05_ludvig/ludvig_FPWW036_SR0461_6_FIP2_cam_11.csv
+=== FPWW036_SR0461_6_FIP2_cam_12 ===
+[eval] ludvig FPWW036_SR0461_6_FIP2_cam_12: fg_iou=0.1235 inst_iou=0.1162 bnd_iou=1.0000 leak=0.8762 -> experiments/task2_ludvig_controlled/plot_461/rows05_ludvig/ludvig_FPWW036_SR0461_6_FIP2_cam_12.csv
+=== FPWW036_SR0461_FIP2_cam_11 ===
+[eval] ludvig FPWW036_SR0461_FIP2_cam_11: fg_iou=0.0967 inst_iou=0.0998 bnd_iou=1.0000 leak=0.9032 -> experiments/task2_ludvig_controlled/plot_461/rows05_ludvig/ludvig_FPWW036_SR0461_FIP2_cam_11.csv
+=== FPWW036_SR0461_FIP2_cam_12 ===
+[eval] ludvig FPWW036_SR0461_FIP2_cam_12: fg_iou=0.1355 inst_iou=0.1239 bnd_iou=1.0000 leak=0.8640 -> experiments/task2_ludvig_controlled/plot_461/rows05_ludvig/ludvig_FPWW036_SR0461_FIP2_cam_12.csv
+ALL DONE

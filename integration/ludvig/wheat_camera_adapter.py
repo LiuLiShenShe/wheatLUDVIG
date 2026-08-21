@@ -45,12 +45,61 @@ def build_simple_cameras(ludvig_camera_cls, h=NATIVE_HEIGHT, w=NATIVE_WIDTH):
     """
     (Task 2) Build a list of LUDVIG `Simple_Camera` from Wheat COLMAP.
 
+    Reads `dataset/plot_461/sparse/0/images.txt` + `cameras.txt` via LUDVIG's own
+    `gaussiansplatting.scene.colmap_loader` (same R/T convention Wheat uses:
+        R = transpose(qvec2rotmat(qvec));  T = tvec  (world->camera)
+    FOV at native resolution matches Wheat's recorded FovX 0.3989 / FovY 0.2936.
+
     Args:
         ludvig_camera_cls: `integration.ludvig.upstream.gaussiansplatting.scene.cameras.Simple_Camera`
-        h, w: target height/width for the Simple_Camera (default native).
+        h, w: target height/width for the Simple_Camera (default native 2996x4095).
 
     Returns:
         list of Simple_Camera, ORDERED by image_name (same as LUDVIG/Wheat sort).
-        Skeleton: reads Wheat `dataset/plot_461/sparse/0/images.txt` for R/T/qvec per image.
     """
-    raise NotImplementedError("Task 2: implement COLMAP images.txt -> Simple_Camera builder")
+    import numpy as np
+    from gaussiansplatting.scene.colmap_loader import (
+        qvec2rotmat,
+        read_extrinsics_text,
+        read_intrinsics_text,
+    )
+    from gaussiansplatting.utils.graphics_utils import focal2fov
+
+    intr = read_intrinsics_text(os.path.join(WHEAT_COLMAP_SPARSE, "cameras.txt"))
+    extr = read_extrinsics_text(os.path.join(WHEAT_COLMAP_SPARSE, "images.txt"))
+
+    # PINHOLE: params = [fx, fy, cx, cy]
+    cam0 = list(intr.values())[0]
+    assert cam0.model == "PINHOLE", f"expected PINHOLE, got {cam0.model}"
+    fx, fy = cam0.params[0], cam0.params[1]
+    FovX = focal2fov(fx, w)
+    FovY = focal2fov(fy, h)
+
+    # order by image_name (same as Wheat/LUDVIG sort)
+    ordered = sorted(extr.values(), key=lambda e: e.name)
+    assert len(ordered) == 36, f"expected 36 cameras, got {len(ordered)}"
+
+    cameras = []
+    for idx, e in enumerate(ordered):
+        R = np.transpose(qvec2rotmat(e.qvec))
+        T = np.array(e.tvec)
+        qvec = np.array(e.qvec)
+        image_name = os.path.basename(e.name).split(".")[0]
+        cameras.append(
+            ludvig_camera_cls(
+                colmap_id=e.id,
+                R=R,
+                T=T,
+                FoVx=FovX,
+                FoVy=FovY,
+                h=h,
+                w=w,
+                image_name=image_name,
+                uid=idx,
+                trans=np.zeros(3),
+                scale=1.0,
+                data_device="cuda",
+                qvec=qvec,
+            )
+        )
+    return cameras

@@ -1,0 +1,2 @@
+method,cam,fg_iou,inst_iou,boundary_iou,leakage
+wheat,FPWW036_SR0461_FIP2_cam_12,0.29235268839273687,0.1170409297925075,1.0,0.6865604929102886

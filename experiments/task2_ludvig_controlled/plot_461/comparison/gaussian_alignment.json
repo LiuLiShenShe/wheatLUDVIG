@@ -1,0 +1,19 @@
+{
+  "N": 2207672,
+  "N_ply": 2207672,
+  "N_ludvig": 2207672,
+  "max_xyz_err": 0.0,
+  "mean_xyz_err": 0.0,
+  "first1000_identical": true,
+  "random10000_identical": true,
+  "n_checked": 11000,
+  "seed": 20260820,
+  "labels_wheat_shape": [
+    2207672
+  ],
+  "labels_ludvig_shape": [
+    2207672
+  ],
+  "ordering_ok": true,
+  "note": "PLY vertex i == LUDVIG GaussianModel row i == labels row i (both arms). xyz compared byte-level on float32 at sampled indices."
+}
